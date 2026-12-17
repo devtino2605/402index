@@ -180,7 +180,8 @@ export function apiDocsPage() {
             </thead>
             <tbody>
               <tr><td><code>200</code></td><td>CSV file download (<code>Content-Type: text/csv</code>)</td></tr>
-              <tr><td><code>402</code></td><td>L402 payment required. Add <code>?l402=require</code> to get a Lightning invoice challenge.</td></tr>
+              <tr><td><code>402</code></td><td>L402 payment required. Returns a Lightning invoice and macaroon in the <code>WWW-Authenticate</code> header and JSON body.</td></tr>
+              <tr><td><code>503</code></td><td>L402 payment gateway unavailable (<code>reason: "l402_gateway_unavailable"</code>). Upstream Lightning payment rail cannot issue an invoice; see <code>Retry-After</code>.</td></tr>
             </tbody>
           </table>
         </div>
